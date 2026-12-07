@@ -25,12 +25,20 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
         
       - name: Generate top-langs card
-        uses: readme-tools/github-readme-stats-action@v1
+        uses: stats-organization/github-readme-stats-action@v2
         with:
-          # username=justorez&theme=vue&layout=compact&hide_border=true&hide=html
+          # username=justorez&theme=vue&layout=compact&hide_border=true&hide=html&langs_count=6
           card: top-langs
-          options: username=${{ github.repository_owner }}&theme=vue&layout=compact&hide_border=true&hide=html
+          options: username=${{ github.repository_owner }}&theme=vue&layout=compact&hide_border=true&hide=html&langs_count=6
           path: profile/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate pin card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=stats-organization&repo=github-readme-stats
+          path: profile/pin-stats-organization-github-readme-stats.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit cards
